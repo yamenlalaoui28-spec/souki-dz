@@ -879,8 +879,17 @@ function renderChat(parts) {
       h('button', {class: 'btn sm gold', type: 'button', text: 'فعّل سنة', onclick: function () { act('store', DAYS.year, 'تفعيل سنة'); }}),
       h('button', {class: 'btn sm ghost', type: 'button', text: 'ألغِ', onclick: function () { act('free', 0, 'إلغاء الباقة'); }}));
   }
+  var delBtn = h('button', {class: 'hdel', type: 'button', 'aria-label': 'حذف المحادثة', onclick: function () {
+    if (!confirm('حذف هذه المحادثة نهائيا؟ ستختفي عندك وعند الطرف الآخر ولا يمكن استرجاعها.')) return;
+    delBtn.disabled = true;
+    scope(sb.from('messages').delete().or('and(sender_id.eq.' + mid + ',receiver_id.eq.' + other + '),and(sender_id.eq.' + other + ',receiver_id.eq.' + mid + ')'))
+      .then(function (r) {
+        if (r.error) { delBtn.disabled = false; return toast(errText(r.error), true); }
+        toast('تم حذف المحادثة.'); location.hash = '#/msgs';
+      });
+  }}, svg('trash'));
   show(h('div', {class: 'chat'},
-    h('div', {class: 'hd'}, h('a', {class: 'back', href: '#/msgs', 'aria-label': 'رجوع'}, svg('back')), avBox, h('div', {class: 't'}, title, sub)),
+    h('div', {class: 'hd'}, h('a', {class: 'back', href: '#/msgs', 'aria-label': 'رجوع'}, svg('back')), avBox, h('div', {class: 't'}, title, sub), delBtn),
     adminBar, adbar, ms, chips, form));
 
   profMap([other]).then(function (m) {

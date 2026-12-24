@@ -1,5 +1,5 @@
 // يفضّل الشبكة دائما، ويستعمل النسخة المحفوظة فقط عند انقطاع الإنترنت
-var C = 'souki-v8';
+var C = 'souki-v9';
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {

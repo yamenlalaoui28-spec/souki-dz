@@ -345,3 +345,6 @@ footer{text-align:center;color:#6f83c8;font-size:13px;padding:30px 12px 14px}
   body::after{width:460px;height:460px;top:-220px;inset-inline-end:-220px}
 }
 .panel .row>.btn{flex:1 1 auto}
+.chat .hd .hdel{margin-inline-start:auto;background:transparent;border:0;color:var(--red);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;flex:none}
+.chat .hd .hdel:hover{background:#ff4d5e22}
+.chat .hd .hdel svg{width:20px;height:20px}
