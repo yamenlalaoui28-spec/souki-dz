@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yamenlalaoui28-spec.github.io/souki-dz/sitemap.xml
